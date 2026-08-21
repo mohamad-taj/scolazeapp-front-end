@@ -54,11 +54,3 @@ class AnnouncementModel {
     return createdAt ?? '';
   }
 }
-
-
-/*
-flutter clean
-git add .
-git commit -m "Update teacher section and dark mode"
-git push origin main
- */

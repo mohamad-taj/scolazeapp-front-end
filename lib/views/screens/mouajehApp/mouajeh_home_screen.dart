@@ -15,6 +15,42 @@ class MouajehHomeScreen extends StatefulWidget {
 class _MouajehHomeScreenState extends State<MouajehHomeScreen> {
   int selectedTab = 0;
 
+  // دالة جديدة لتوليد التاريخ الحالي باللغة العربية
+  String _getArabicDate() {
+    final now = DateTime.now();
+
+    // مصفوفة أيام الأسبوع (تبدأ من الاثنين في Dart)
+    final days = [
+      'الاثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
+    // مصفوفة الأشهر الميلادية
+    final months = [
+      'يناير',
+      'فبراير',
+      'مارس',
+      'أبريل',
+      'مايو',
+      'يونيو',
+      'يوليو',
+      'أغسطس',
+      'سبتمبر',
+      'أكتوبر',
+      'نوفمبر',
+      'ديسمبر',
+    ];
+
+    final dayName = days[now.weekday - 1];
+    final monthName = months[now.month - 1];
+
+    return '📅 $dayName، ${now.day} $monthName ${now.year}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
@@ -27,8 +63,8 @@ class _MouajehHomeScreenState extends State<MouajehHomeScreen> {
           _buildTabs(),
           Expanded(
             child: selectedTab == 0
-                ? const StudentAttendanceScreen()
-                : const StaffAttendanceScreen(),
+                ? StudentAttendanceScreen()
+                : StaffAttendanceScreen(),
           ),
         ],
       ),
@@ -102,7 +138,7 @@ class _MouajehHomeScreenState extends State<MouajehHomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '📅 الأحد، 15 ديسمبر 2024',
+                      _getArabicDate(), // <-- تم استبدال التاريخ الثابت بالدالة الديناميكية
                       style: GoogleFonts.cairo(
                         color: Colors.white.withValues(alpha: 0.85),
                         fontSize: 12,
@@ -177,7 +213,9 @@ class _MouajehHomeScreenState extends State<MouajehHomeScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: kPrimary.withValues(alpha: context.isDarkMode ? 0.2 : 0.14),
+              color: kPrimary.withValues(
+                alpha: context.isDarkMode ? 0.2 : 0.14,
+              ),
               blurRadius: 20,
               offset: const Offset(0, 4),
             ),

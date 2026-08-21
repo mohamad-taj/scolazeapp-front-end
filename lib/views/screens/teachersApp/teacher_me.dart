@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:scolaze/controllers/settings_controller.dart';
-import 'package:scolaze/views/screens/login_screen.dart';
 import '../../../controllers/teacher_controllers/teacher_profile_controller.dart';
 import '../../../models/teacher_models/teacher_profile_model.dart';
-import '../../../../controllers/auth_controller.dart'; // تم إضافة الاستيراد هنا لتسجيل الخروج
+import '../../../../controllers/auth_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // استدعاء المتحكم الخاص بالإعدادات
-    final SettingsController settingsController = Get.find<SettingsController>();
-    
-    // حقن واستدعاء متحكم البروفايل الذي أنشأناه
-    final TeacherProfileController profileController = Get.put(TeacherProfileController());
+    final SettingsController settingsController =
+        Get.find<SettingsController>();
+    final TeacherProfileController profileController = Get.put(
+      TeacherProfileController(),
+    );
 
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
-      // نغلف الواجهة بـ Obx للتفاعل مع حالة التحميل والبيانات
       body: Obx(() {
         if (profileController.isLoading.value) {
-          return const Center(child: CircularProgressIndicator(color: Color(0xFF7040BE)));
+          return const Center(
+            child: CircularProgressIndicator(color: Color(0xFF7040BE)),
+          );
         }
 
         if (profileController.errorMessage.isNotEmpty) {
@@ -30,19 +30,31 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.error_outline, color: Colors.redAccent, size: 60),
+                const Icon(
+                  Icons.error_outline,
+                  color: Colors.redAccent,
+                  size: 60,
+                ),
                 const SizedBox(height: 16),
                 Text(
                   profileController.errorMessage.value,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () => profileController.fetchProfile(),
-                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF7040BE)),
-                  child: const Text('إعادة المحاولة', style: TextStyle(color: Colors.white)),
-                )
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF7040BE),
+                  ),
+                  child: const Text(
+                    'إعادة المحاولة',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
               ],
             ),
           );
@@ -53,7 +65,6 @@ class ProfileScreen extends StatelessWidget {
           return const Center(child: Text('لا توجد بيانات'));
         }
 
-        // إذا تم التحميل بنجاح، نعرض الواجهة مع تمرير الـ profile
         return SingleChildScrollView(
           child: Column(
             children: [
@@ -91,7 +102,10 @@ class ProfileScreen extends StatelessWidget {
             children: [
               const SizedBox(height: 24),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFFFFB800), Color(0xFFFF8C00)],
@@ -105,7 +119,11 @@ class ProfileScreen extends StatelessWidget {
                     Icon(Icons.star_rounded, color: Colors.white, size: 16),
                     Text(
                       'أستاذ',
-                      style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -131,7 +149,10 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
@@ -139,7 +160,11 @@ class ProfileScreen extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.circle, color: Color(0xFF34D399), size: 8),
+                              const Icon(
+                                Icons.circle,
+                                color: Color(0xFF34D399),
+                                size: 8,
+                              ),
                               const SizedBox(width: 6),
                               Text(
                                 profile.subject,
@@ -156,7 +181,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  _buildAvatar(profile), // تمرير البروفايل هنا ليعرض الصورة
+                  _buildAvatar(profile),
                 ],
               ),
             ],
@@ -166,10 +191,8 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // دالة عرض الصورة الاحترافية
   Widget _buildAvatar(TeacherProfileModel profile) {
-    // الرابط الأساسي للسيرفر المحلي (عدله لاحقاً عند الرفع على استضافة حقيقية)
-    const String imageBaseUrl = 'http://127.0.0.1:8000/storage/'; 
+    const String imageBaseUrl = 'http://127.0.0.1:8000/storage/';
 
     return Stack(
       clipBehavior: Clip.none,
@@ -250,7 +273,10 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingsSection(BuildContext context, SettingsController controller) {
+  Widget _buildSettingsSection(
+    BuildContext context,
+    SettingsController controller,
+  ) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
@@ -277,7 +303,9 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+                    color: context.isDarkMode
+                        ? Colors.white
+                        : const Color(0xFF2D1660),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -294,18 +322,28 @@ class ProfileScreen extends StatelessWidget {
           ),
           Obx(
             () => _SettingsSwitchRow(
-              icon: controller.isDarkMode.value ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-              iconBg: controller.isDarkMode.value ? const Color(0xFF1E0A36) : const Color(0xFFFFF7ED),
-              iconColor: controller.isDarkMode.value ? const Color(0xFFC084FC) : const Color(0xFFEA580C),
+              icon: controller.isDarkMode.value
+                  ? Icons.dark_mode_rounded
+                  : Icons.light_mode_rounded,
+              iconBg: controller.isDarkMode.value
+                  ? const Color(0xFF1E0A36)
+                  : const Color(0xFFFFF7ED),
+              iconColor: controller.isDarkMode.value
+                  ? const Color(0xFFC084FC)
+                  : const Color(0xFFEA580C),
               label: 'مظهر التطبيق',
-              sublabel: controller.isDarkMode.value ? 'الوضع الداكن' : 'الوضع الفاتح',
+              sublabel: controller.isDarkMode.value
+                  ? 'الوضع الداكن'
+                  : 'الوضع الفاتح',
               value: controller.isDarkMode.value,
               onChanged: (_) => controller.toggleTheme(),
             ),
           ),
           Divider(
             height: 1,
-            color: context.isDarkMode ? Colors.white12 : const Color(0xFFE8DFFF),
+            color: context.isDarkMode
+                ? Colors.white12
+                : const Color(0xFFE8DFFF),
             indent: 16,
             endIndent: 16,
           ),
@@ -324,13 +362,19 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _showLogoutDialog(BuildContext context) {
+    final AuthController authController = Get.isRegistered<AuthController>()
+        ? Get.find<AuthController>()
+        : Get.put(AuthController());
+
     showDialog(
       context: context,
       builder: (ctx) => Directionality(
         textDirection: TextDirection.rtl,
         child: AlertDialog(
           backgroundColor: context.theme.cardColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           contentPadding: const EdgeInsets.fromLTRB(24, 28, 24, 8),
           actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           content: Column(
@@ -343,7 +387,11 @@ class ProfileScreen extends StatelessWidget {
                   color: const Color(0xFFFEE2E2),
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Icon(Icons.logout_rounded, color: Color(0xFFDC2626), size: 28),
+                child: const Icon(
+                  Icons.logout_rounded,
+                  color: Color(0xFFDC2626),
+                  size: 28,
+                ),
               ),
               const SizedBox(height: 16),
               Text(
@@ -351,7 +399,9 @@ class ProfileScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+                  color: context.isDarkMode
+                      ? Colors.white
+                      : const Color(0xFF2D1660),
                 ),
               ),
               const SizedBox(height: 8),
@@ -360,7 +410,9 @@ class ProfileScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: context.isDarkMode ? Colors.white70 : const Color(0xFF9B8FC0),
+                  color: context.isDarkMode
+                      ? Colors.white70
+                      : const Color(0xFF9B8FC0),
                 ),
               ),
             ],
@@ -372,14 +424,20 @@ class ProfileScreen extends StatelessWidget {
                   child: TextButton(
                     onPressed: () => Navigator.pop(ctx),
                     style: TextButton.styleFrom(
-                      backgroundColor: context.isDarkMode ? Colors.white12 : const Color(0xFFF5F0FF),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      backgroundColor: context.isDarkMode
+                          ? Colors.white12
+                          : const Color(0xFFF5F0FF),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 13),
                     ),
                     child: Text(
                       'إلغاء',
                       style: TextStyle(
-                        color: context.isDarkMode ? Colors.white : const Color(0xFF7040BE),
+                        color: context.isDarkMode
+                            ? Colors.white
+                            : const Color(0xFF7040BE),
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
                       ),
@@ -391,19 +449,23 @@ class ProfileScreen extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () async {
                       Navigator.pop(ctx);
-                      // استخدام Get.put لاستدعاء الكنترولر بشكل آمن حتى لو كان محذوفاً من الذاكرة
-                      await Get.put(AuthController()).logout();
-                      Get.offAll(() => const LoginScreen());
+                      await authController.logout();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFDC2626),
                       elevation: 0,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 13),
                     ),
                     child: const Text(
                       'خروج',
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 ),
@@ -436,7 +498,9 @@ class ProfileScreen extends StatelessWidget {
         iconBg: const Color(0xFFFEF9C3),
         iconColor: const Color(0xFFCA8A04),
         label: 'نظام الراتب',
-        value: profile.salaryType == 'per_session' ? 'بالحصة' : profile.salaryType,
+        value: profile.salaryType == 'per_session'
+            ? 'بالحصة'
+            : profile.salaryType,
       ),
       _InfoData(
         icon: Icons.email_rounded,
@@ -480,7 +544,9 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
-                    color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+                    color: context.isDarkMode
+                        ? Colors.white
+                        : const Color(0xFF2D1660),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -528,7 +594,9 @@ class _StatItem extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w900,
-              color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+              color: context.isDarkMode
+                  ? Colors.white
+                  : const Color(0xFF2D1660),
             ),
           ),
           const SizedBox(height: 4),
@@ -537,7 +605,9 @@ class _StatItem extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 11,
-              color: context.isDarkMode ? Colors.white70 : const Color(0xFF9B8FC0),
+              color: context.isDarkMode
+                  ? Colors.white70
+                  : const Color(0xFF9B8FC0),
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -585,7 +655,9 @@ class _InfoRow extends StatelessWidget {
                     data.label,
                     style: TextStyle(
                       fontSize: 11,
-                      color: context.isDarkMode ? Colors.white70 : const Color(0xFF9B8FC0),
+                      color: context.isDarkMode
+                          ? Colors.white70
+                          : const Color(0xFF9B8FC0),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -595,7 +667,9 @@ class _InfoRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+                      color: context.isDarkMode
+                          ? Colors.white
+                          : const Color(0xFF2D1660),
                     ),
                   ),
                 ],
@@ -616,7 +690,9 @@ class _InfoRow extends StatelessWidget {
         if (!isLast)
           Divider(
             height: 1,
-            color: context.isDarkMode ? Colors.white12 : const Color(0xFFE8DFFF),
+            color: context.isDarkMode
+                ? Colors.white12
+                : const Color(0xFFE8DFFF),
             indent: 16,
             endIndent: 16,
           ),
@@ -656,7 +732,9 @@ class _SettingsSwitchRow extends StatelessWidget {
               activeThumbColor: Colors.white,
               activeTrackColor: const Color(0xFF7040BE),
               inactiveThumbColor: Colors.white,
-              inactiveTrackColor: context.isDarkMode ? Colors.white24 : const Color(0xFFE8DFFF),
+              inactiveTrackColor: context.isDarkMode
+                  ? Colors.white24
+                  : const Color(0xFFE8DFFF),
             ),
           ),
           const Spacer(),
@@ -667,7 +745,9 @@ class _SettingsSwitchRow extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontSize: 11,
-                  color: context.isDarkMode ? Colors.white70 : const Color(0xFF9B8FC0),
+                  color: context.isDarkMode
+                      ? Colors.white70
+                      : const Color(0xFF9B8FC0),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -677,7 +757,9 @@ class _SettingsSwitchRow extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: context.isDarkMode ? Colors.white : const Color(0xFF2D1660),
+                  color: context.isDarkMode
+                      ? Colors.white
+                      : const Color(0xFF2D1660),
                 ),
               ),
             ],
@@ -726,7 +808,9 @@ class _SettingsActionRow extends StatelessWidget {
           children: [
             Icon(
               Icons.chevron_left_rounded,
-              color: context.isDarkMode ? Colors.white24 : const Color(0xFFE8DFFF),
+              color: context.isDarkMode
+                  ? Colors.white24
+                  : const Color(0xFFE8DFFF),
               size: 20,
             ),
             const Spacer(),
@@ -754,3 +838,4 @@ class _SettingsActionRow extends StatelessWidget {
     );
   }
 }
+

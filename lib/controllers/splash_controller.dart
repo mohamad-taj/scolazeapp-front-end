@@ -37,7 +37,7 @@ class SplashController extends GetxController {
       case 'teacher':
         Get.offAll(() => const TeacherMainShell());
         break;
-      case 'counselor': // الإدارة / الموجه
+      case 'supervisor': // <-- التعديل هنا: استخدام كلمة supervisor التي يرسلها الباك إند
         Get.offAll(() => const MouajehMainNavigation());
         break;
       case 'parent':

@@ -256,13 +256,14 @@ class _MyStudentsScreenState extends State<MyStudentsScreen> {
 
   Widget _buildClassGrid() {
     final list = _controller.filteredSections;
-    if (list.isEmpty)
+    if (list.isEmpty) {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(20.0),
           child: Text('لا توجد نتائج'),
         ),
       );
+    }
 
     return GridView.builder(
       shrinkWrap: true,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:scolaze/views/screens/mouajehApp/mouajeh_constants.dart';
-import 'package:scolaze/views/screens/mouajehApp/mouajeh_models.dart';
+import 'package:scolaze/models/mouajeh_models/mouajeh_models.dart';
 
 /// عنوان قسم صغير مع خط جانبي متدرّج
 Widget sectionLabel(BuildContext context, String text) {
