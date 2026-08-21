@@ -13,7 +13,6 @@ class AuthController extends GetxController {
     try {
       isLoading.value = true;
       
-      // ملاحظة: تأكد أن المسار هنا ('login') يطابق المسار الموجود في البوست مان
       final response = await dio.post('login', data: {
         'username': username,
         'password': password,
@@ -23,13 +22,11 @@ class AuthController extends GetxController {
         String apiRole = response.data['role'];
         
         // --- الحماية الصارمة (Strict Role Validation) ---
-        // توحيد المسميات للمقارنة (لأن الواجهة تستخدم counselor والسيرفر يستخدم supervisor)
         String uiRoleForApi = selectedRole;
         if (selectedRole == 'counselor') {
           uiRoleForApi = 'supervisor';
         }
 
-        // مقارنة الدور المختار مع الدور القادم من السيرفر
         if (apiRole != uiRoleForApi) {
           Get.snackbar(
             'خطأ في الصلاحيات', 
@@ -38,20 +35,22 @@ class AuthController extends GetxController {
             colorText: Colors.white,
             duration: const Duration(seconds: 4),
           );
-          return false; // نرفض الدخول ونوقف العملية
+          return false;
         }
 
-        // إذا تطابق الدور وتمت الموافقة، نحفظ التوكن في الجهاز
+        // استخراج التوكن والـ ID من رد السيرفر
         String token = response.data['token'];
-        await _saveAuthData(token, apiRole);
+        int userId = response.data['user']['id']; // التعديل هنا: جلب الـ ID
+        
+        // حفظ البيانات في الجهاز
+        await _saveAuthData(token, apiRole, userId);
 
-        return true; // نجاح العملية
+        return true; 
       }
       return false;
       
     } on DioException catch (e) {
       String errorMessage = 'فشل تسجيل الدخول، تأكد من بياناتك.';
-      // محاولة جلب رسالة الخطأ القادمة من لارافيل إن وجدت
       if (e.response != null && e.response?.data != null && e.response?.data['message'] != null) {
         errorMessage = e.response?.data['message'];
       }
@@ -71,7 +70,6 @@ class AuthController extends GetxController {
     }
   }
 
-  // دالة مساعدة لترجمة اسم الدور لعرضه في رسالة الخطأ
   String _getRoleNameInArabic(String role) {
     if (role == 'student') return 'الطالب';
     if (role == 'teacher') return 'الأستاذ';
@@ -79,18 +77,19 @@ class AuthController extends GetxController {
     return role;
   }
 
-  // دالة داخلية لحفظ بيانات الجلسة في الجهاز
-  Future<void> _saveAuthData(String token, String role) async {
+  // التعديل هنا: إضافة userId للدالة
+  Future<void> _saveAuthData(String token, String role, int userId) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('auth_token', token);
     await prefs.setString('user_role', role);
+    await prefs.setInt('user_id', userId); // حفظ الـ ID
   }
 
-  // دالة تسجيل الخروج 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('auth_token');
     await prefs.remove('user_role');
+    await prefs.remove('user_id'); // مسح الـ ID عند الخروج
     Get.snackbar('تنبيه', 'تم تسجيل الخروج بنجاح');
   }
 }

@@ -4,7 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:get/get.dart';
 import 'package:scolaze/controllers/settings_controller.dart';
-import 'package:scolaze/presentation/screens/splash_screen.dart';
+import 'package:scolaze/views/screens/splash_screen.dart';
 
 import 'core/app_translations.dart';
 import 'core/app_theme.dart';
@@ -66,3 +66,4 @@ class ScolazeApp extends StatelessWidget {
     );
   }
 }
+

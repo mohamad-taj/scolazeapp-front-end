@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:scolaze/presentation/screens/login_screen.dart';
-import 'package:scolaze/presentation/screens/studentsApp/HomeScreen/student_home_screen.dart';
-import 'package:scolaze/presentation/screens/teachersApp/teacher_main_shell.dart';
-import 'package:scolaze/presentation/screens/mouajehApp/mouajeh_main_shell.dart';
+import 'package:scolaze/views/screens/login_screen.dart';
+import 'package:scolaze/views/screens/studentsApp/HomeScreen/student_home_screen.dart';
+import 'package:scolaze/views/screens/teachersApp/teacher_main_shell.dart';
+import 'package:scolaze/views/screens/mouajehApp/mouajeh_main_shell.dart';
 
 class SplashController extends GetxController {
   @override
